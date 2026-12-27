@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4e3">
+<title>Boss Shawarma — Аляска</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="header wrap">
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">B</span><span>BOSS <b>SHAWARMA</b></span></a>
+  <a class="header-order" href="#menu">Меню <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="hero wrap" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> АЛЯСКА / 08:00–20:00</p>
+    <h1>Boss<br><span>Shawarma</span></h1>
+    <p class="lead">Горячая шаурма, хрустящие закуски и напитки. Собери свой заказ по вкусу.</p>
+    <a class="primary" href="#menu">Собрать заказ <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-art"><img src="images/hero.jpg" alt="Подрумяненная шаурма, нарезанная на деревянной доске" fetchpriority="high"></div>
+</section>
+<section class="menu-section wrap" id="menu">
+  <p class="eyebrow orange">BOSS SHAWARMA / МЕНЮ</p>
+  <h2>Меню</h2>
+  <div class="tabs" id="tabs" aria-label="Разделы меню"></div>
+  <div class="menu-grid" id="menu-grid"></div>
+</section>
+<section class="order-section wrap" id="order">
+  <div class="panel">
+    <p class="eyebrow orange">BOSS SHAWARMA / ЗАКАЗ</p>
+    <h2 id="cart-title" tabindex="-1">Корзина</h2>
+    <div id="order-items" aria-live="polite"></div>
+    <div class="total"><span>Итого</span><strong id="total">0 ₽</strong></div>
+    <button class="secondary" id="clear" type="button">Очистить корзину</button>
+    <form id="checkout" class="checkout" novalidate>
+      <h3>Оформление заказа</h3>
+      <label for="customer-name">Имя <span aria-hidden="true">*</span></label>
+      <input id="customer-name" name="customer-name" autocomplete="name" required maxlength="100">
+      <fieldset class="delivery-options">
+        <legend>Способ получения</legend>
+        <label><input type="radio" name="delivery" value="pickup" checked> Самовывоз</label>
+        <label><input type="radio" name="delivery" value="delivery"> Доставка</label>
+      </fieldset>
+      <div id="address-field" hidden>
+        <label for="address">Адрес доставки <span aria-hidden="true">*</span></label>
+        <input id="address" name="address" autocomplete="street-address" maxlength="300" disabled>
+      </div>
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="По желанию"></textarea>
+      <div class="checkout-actions">
+        <button class="add" type="submit">Перейти к заказу</button>
+        <button class="secondary" id="copy-order" type="button">Скопировать заказ</button>
+      </div>
+      <p class="checkout-message" id="checkout-message" role="status" aria-live="polite"></p>
+      <div id="telegram-help" hidden>
+        <p class="hint" id="order-thanks"></p>
+        <p class="hint">Нажмите «Отправить в Telegram», чтобы открыть чат @axbor95 с текстом заказа. Отправьте сообщение в Telegram.</p>
+        <a class="telegram-link" id="telegram-link" target="_blank" rel="noopener noreferrer">Отправить в Telegram ↗</a>
+      </div>
+      <textarea id="copy-fallback" aria-label="Текст заказа для ручного копирования" rows="8" readonly hidden></textarea>
+    </form>
+  </div>
+</section>
+<section class="contacts wrap" id="contacts">
+  <p class="eyebrow orange">BOSS SHAWARMA / АЛЯСКА</p>
+  <h2>Контакты</h2>
+  <div class="contact-grid"><div><span>Город</span><strong>Аляска</strong></div><div><span>Время работы</span><strong>08:00–20:00</strong></div><div><span>Адрес самовывоза</span><strong>Сапфировая, дом 12</strong></div><div><span>Телефон</span><strong><a class="phone-link" href="tel:+8888888888">+8888888888</a></strong></div></div>
+</section>
+</main>
+<footer><div class="wrap">Boss Shawarma · Учебный проект <span class="credit">Фото с <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></span></div></footer>
+<div class="mobile-cart" aria-label="Сводка корзины">
+  <div><span><b id="bar-count">0</b> <span id="bar-label">позиций</span></span><strong id="bar-total">0 ₽</strong></div>
+  <button class="add" id="open-cart" type="button">Корзина</button>
+</div>
+</body>
+</html>
